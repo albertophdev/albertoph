@@ -1,0 +1,22 @@
+brand: albertoph
+navigation:
+  home: Inicio
+  experience: Experiencia
+  now: Ahora
+  projects: Proyectos
+  blog: Blog
+  homelab: Homelab
+open: Abrir menú
+close: Cerrar menú
+menu: Principal
+skip: Saltar al contenido
+language: English
+back: Volver a
+home: Volver al inicio
+notFound: Página no encontrada
+missing: No encuentro esta página. Puedes volver a la portada o elegir otra sección.
+contact: Escríbeme
+feed: Suscribirse por RSS
+copy: Copiar código
+copied: Código copiado
+failed: Selecciona el código para copiarlo manualmente.

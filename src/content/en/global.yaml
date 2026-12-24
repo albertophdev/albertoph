@@ -1,0 +1,22 @@
+brand: albertoph
+navigation:
+  home: Home
+  experience: Experience
+  now: Now
+  projects: Projects
+  blog: Blog
+  homelab: Homelab
+open: Open menu
+close: Close menu
+menu: Main
+skip: Skip to content
+language: Español
+back: Back to
+home: Back home
+notFound: Page not found
+missing: I couldn’t find this page. You can return home or explore another section.
+contact: Email me
+feed: Subscribe via RSS
+copy: Copy code
+copied: Code copied
+failed: Select the code to copy it manually.
