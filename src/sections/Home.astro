@@ -1,0 +1,161 @@
+---
+import type { Route } from '../config/catalog';
+import { pathFor, profile } from '../config/site';
+import Action from '../components/Action.astro';
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const { locale, global, pages } = route;
+const home = pages.home;
+const activity = route.entries[0]?.data;
+---
+
+<div class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="lead">
+    <p class="meta" data-enter>
+      {home.label}
+    </p>
+    <h1 data-enter data-still>
+      <span id="name">{profile.first}</span> <span class="surname">{profile.last}</span>
+    </h1>
+    <p class="tagline" data-enter>
+      {home.description}
+    </p>
+    <div class="actions" data-enter>
+      <Action href={pathFor(locale, 'experience')}>{home.action} →</Action>
+      <Action href={'mailto:' + profile.email}>{global.contact}</Action>
+    </div>
+  </div>
+  <canvas id="trail" aria-hidden="true"></canvas>
+</div>
+<div class="spread">
+  <section data-reveal>
+    <h2 class="meta">{global.navigation.now}</h2>
+    {activity && (
+      <>
+        <h3>{activity.title}</h3>
+        <p>{activity.summary}</p>
+      </>
+    )}
+    <Action href={pathFor(locale, 'now')}>{pages.now.action}</Action>
+  </section>
+  <section data-reveal>
+    <h2 class="meta">{home.title}</h2>
+    <h3>{home.summary}</h3>
+    <p>{home.intro}</p>
+    <Action href={pathFor(locale, 'experience') + '#sql'}>{pages.experience.action}</Action>
+  </section>
+</div>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    text-align: center;
+    min-height: clamp(670px, 82svh, 890px);
+    display: grid;
+    place-items: center;
+  }
+  .hero canvas {
+    position: absolute;
+    inset: calc(-1 * var(--top)) auto auto 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: calc(100% + var(--top));
+    pointer-events: none;
+    mask-image: none;
+  }
+  #sky {
+    z-index: -1;
+  }
+  #trail {
+    z-index: 1;
+  }
+  .lead {
+    padding: 68px 0 170px;
+    width: 100%;
+  }
+  .lead .meta {
+    letter-spacing: 0.14em;
+    color: #d1bfff;
+  }
+  h1 {
+    font:
+      700 min(13.9vw, 172px)/1.04 Sora,
+      sans-serif;
+    letter-spacing: -0.078em;
+    margin: 36px 0 30px;
+  }
+  #name,
+  .surname {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+  }
+  #name {
+    color: #faf8ff;
+  }
+  .surname {
+    font-size: 0.462em;
+    line-height: 1.16;
+    letter-spacing: -0.06em;
+    margin-top: 0.17em;
+    color: #d2beff;
+  }
+  .tagline {
+    font-size: clamp(17px, 1.52vw, 20px);
+    line-height: 1.45;
+    color: #e2dff4;
+    max-width: 47ch;
+    margin: auto;
+    text-wrap: balance;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 32px;
+    margin-top: 20px;
+  }
+  .spread {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8%;
+    padding: 32px 0 52px;
+  }
+  h3 {
+    margin: 12px 0;
+    font-size: clamp(22px, 2.2vw, 29px);
+    color: var(--accent-light);
+    letter-spacing: -0.035em;
+  }
+  .spread p {
+    margin-bottom: 12px;
+  }
+  @media (max-width: 700px) {
+    .hero {
+      min-height: clamp(540px, 76svh, 710px);
+    }
+    .lead {
+      padding: 68px 0 152px;
+    }
+    .lead .meta {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      font-size: 18.5vw;
+      margin: 44px 0 24px;
+    }
+    .tagline {
+      font-size: 16px;
+      max-width: 34ch;
+    }
+    .spread {
+      grid-template-columns: 1fr;
+      padding-top: 16px;
+      gap: 36px;
+    }
+  }
+</style>

@@ -46,7 +46,9 @@ export async function catalog() {
       const entries = stories
         .filter(
           (s) =>
-            s.id.startsWith(locale + '/' + id + '/') && !s.data.draft && s.data.publishedAt <= today,
+            s.id.startsWith(locale + '/' + (id === 'home' ? 'now' : id) + '/') &&
+            !s.data.draft &&
+            s.data.publishedAt <= today,
         )
         .sort(
           (a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || b.id.localeCompare(a.id),

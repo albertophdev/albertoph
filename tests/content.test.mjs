@@ -15,9 +15,25 @@ import { spawnSync } from 'node:child_process';
 test('La compilación valida traducciones, rutas, borradores y altas de contenido', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'albertoph-content-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  for (const file of ['src', 'astro.config.mjs', 'package.json', 'tsconfig.json', 'docs/design/assets'])
+  for (const file of [
+    'src',
+    'public',
+    'astro.config.mjs',
+    'package.json',
+    'tsconfig.json',
+    'docs/design/assets',
+  ])
     cpSync(file, join(root, file), { recursive: true });
   symlinkSync(resolve('node_modules'), join(root, 'node_modules'), 'dir');
+  // Mantener la resolución de módulos de Vite dentro de la copia temporal.
+  const config = join(root, 'astro.config.mjs');
+  writeFileSync(
+    config,
+    readFileSync(config, 'utf8').replace(
+      'defineConfig({',
+      'defineConfig({vite:{resolve:{preserveSymlinks:true}},',
+    ),
+  );
   const build = () =>
     spawnSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build'], {
       cwd: root,
