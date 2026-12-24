@@ -16,7 +16,7 @@ Usar Node 24.24.0 y npm. Desde la raíz del repositorio ejecutar `npm ci` y `npm
 ## Editar la web
 
 - La configuración de secciones, rutas, paletas y datos del perfil está en [site.ts](src/config/site.ts). El español se sirve en la raíz y el inglés en `/en/`.
-- La interfaz se traduce en `src/content/{es,en}/global.yaml`. Los textos propios de cada sección están en `pages/` dentro del idioma. La experiencia profesional se edita en `experience/ntt-data.yaml`.
+- La interfaz se traduce en `src/content/{es,en}/global.yaml`. Los textos propios de cada sección están en `pages/` dentro del idioma. Usa un `.md` por empresa en `experience/` y títulos `##` para añadir apartados. Consulta la [guía de edición y bloques especiales](docs/architecture/content.md).
 - Para publicar un artículo, crear `src/content/es/blog/mi-entrada.md`. El nombre del archivo identifica la traducción en inglés. Mantener el mismo nombre en ambos idiomas y traducir el slug. Para proyectos usar `projects/` y para actividad actual usar `now/`. La última entrada de actividad publicada alimenta también Inicio.
 - Las entradas con fecha futura o con `draft: true` quedan fuera de la salida pública. Volver a compilar para actualizar la selección.
 

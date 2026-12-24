@@ -98,6 +98,9 @@ try {
     .evaluateAll((nodes) => nodes.map((el) => el.getBoundingClientRect().width));
   assert.ok(Math.abs((bars[0] * 5) / 120 - bars[1]) < 1);
   const summary = p.locator('summary');
+  assert.ok(await p.locator('details').evaluate((d) => d.open));
+  await summary.click();
+  assert.ok(!(await p.locator('details').evaluate((d) => d.open)));
   await summary.focus();
   await p.keyboard.press('Enter');
   assert.ok(await p.locator('details').evaluate((d) => d.open));

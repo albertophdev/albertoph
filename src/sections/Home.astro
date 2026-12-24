@@ -1,14 +1,16 @@
 ---
+import { render } from 'astro:content';
 import type { Route } from '../config/catalog';
-import { pathFor, profile } from '../config/site';
+import { profile } from '../config/site';
 import Action from '../components/Action.astro';
 interface Props {
   route: Route;
 }
 const { route } = Astro.props;
-const { locale, global, pages } = route;
+const { global, pages } = route;
 const home = pages.home;
 const activity = route.entries[0]?.data;
+const { Content } = await render(route.page);
 ---
 
 <div class="hero">
@@ -24,7 +26,7 @@ const activity = route.entries[0]?.data;
       {home.description}
     </p>
     <div class="actions" data-enter>
-      <Action href={pathFor(locale, 'experience')}>{home.action} →</Action>
+      <Action href={home.link}>{home.action} →</Action>
       <Action href={'mailto:' + profile.email}>{global.contact}</Action>
     </div>
   </div>
@@ -39,13 +41,13 @@ const activity = route.entries[0]?.data;
         <p>{activity.summary}</p>
       </>
     )}
-    <Action href={pathFor(locale, 'now')}>{pages.now.action}</Action>
+    <Action href={pages.now.link}>{pages.now.action}</Action>
   </section>
   <section data-reveal>
     <h2 class="meta">{home.title}</h2>
     <h3>{home.summary}</h3>
-    <p>{home.intro}</p>
-    <Action href={pathFor(locale, 'experience') + '#sql'}>{pages.experience.action}</Action>
+    <Content />
+    <Action href={pages.experience.link}>{pages.experience.action}</Action>
   </section>
 </div>
 <style>
@@ -124,13 +126,13 @@ const activity = route.entries[0]?.data;
     gap: 8%;
     padding: 32px 0 52px;
   }
-  h3 {
+  .spread :global(h3) {
     margin: 12px 0;
     font-size: clamp(22px, 2.2vw, 29px);
     color: var(--accent-light);
     letter-spacing: -0.035em;
   }
-  .spread p {
+  .spread :global(p) {
     margin-bottom: 12px;
   }
   @media (max-width: 700px) {

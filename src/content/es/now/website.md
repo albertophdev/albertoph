@@ -1,12 +1,12 @@
 ---
-title: Una web con órbita propia
-summary: Estoy construyendo esta página. El cometa que gira alrededor de mis iniciales también salta de un enlace a otro cuando cambias de sección.
+title: Orbit Agents
+summary: Estoy construyendo un harnes propio en rust de gestión de agentes. Actualmente ya se construye a si mismo.
 publishedAt: '2026-12-24'
 slug: web-personal
-link: home
-action: Volver a la portada
+link: '/proyectos/orbit-agents/'
+action: Revisar proyecto
 ---
 
-Quería un lugar donde pudieras leer mi CV y descubrir en qué estoy trabajando. Empecé por dibujar mis iniciales y darles una órbita.
+De la necesidad de gestionar agentes con cambios de contexto menudos nace Orbit Agents. 
 
-Ahora estoy llevando esa idea a Astro. Lo que más tiempo me ha llevado es decidir cuánto movimiento cabe en cada página. En la portada, el cometa pasa por delante y por detrás de mi nombre. En el CV, una pequeña constelación deja sitio para leer.
+Orbit Agents no sólo será un harness propio para controlar diferentes suscripciones y/o modelos en local personalizado a mi gusto; si no que tratará de incorporar diferentes agentes y bots proactivos que automaticen tareas y hagan desarrollos de forma autónoma según las diferentes necesidades que vayan surgiendo.

@@ -17,6 +17,8 @@ Leer las dos guías antes de construir. [Diseño](design/README.md) define qué 
 
 ## Registro de decisiones
 
+La [edición en Markdown](architecture/content.md) sustituye los YAML de páginas y empresas en ambos idiomas. Se conserva el diccionario de interfaz. Ver [MD-01](specs/markdown.md).
+
 | Estado | Decisión | Consecuencia |
 | --- | --- | --- |
 | Acordado | Generación estática con Astro, marca albertoph | Mantener el proyecto centrado en esta web. |

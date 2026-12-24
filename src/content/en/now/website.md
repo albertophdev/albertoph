@@ -3,7 +3,7 @@ title: A website with its own orbit
 summary: I’m building this site. The comet circling my initials also jumps between links when you switch sections.
 publishedAt: '2026-12-24'
 slug: personal-website
-link: home
+link: '/en/'
 action: Back to the homepage
 ---
 

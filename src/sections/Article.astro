@@ -27,7 +27,7 @@ const { Content } = await render(story);
     <Content />
   </div>
   {data.link && data.action && (
-    <Action href={pathFor(locale, data.link)} icon="arrow-up-right">
+    <Action href={data.link} icon="arrow-up-right">
       {data.action}
     </Action>
   )}

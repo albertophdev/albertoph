@@ -453,3 +453,40 @@
     }
   }
 }
+
+.comparison {
+  margin: 24px 0;
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+}
+.measure {
+  display: grid;
+  grid-template-columns: 72px 1fr 60px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+.measure b {
+  text-align: right;
+  font:
+    500 15px 'IBM Plex Mono',
+    monospace;
+}
+.measure i {
+  height: 9px;
+  background: var(--accent-dark);
+}
+.measure:last-child i {
+  background: var(--accent-light);
+}
+
+/* El contenido editorial también puede ir en columnas estrechas del CV y de Inicio. */
+:is(.spread, .resume, .interior) :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+:is(.spread, .resume, .interior) :is(section, article, .row > div) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

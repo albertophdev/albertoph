@@ -61,9 +61,76 @@ test('La compilación valida traducciones, rutas, borradores y altas de contenid
   const blog = join(root, 'src/content/es/blog');
   mkdirSync(blog, { recursive: true });
   writeFileSync(join(blog, 'draft.md'), extra.replace('slug: extra', 'slug: hidden\ndraft: true'));
-  writeFileSync(join(blog, 'post.md'), extra + '\n```js\nconst example = 1\n```\n');
+  const company = join(root, 'src/content/es/experience/sample.md');
+  const job = `---
+company: Sample
+position: Developer
+startDate: 2025-01
+endDate: 2025-10
+---
+
+## Apartado libre
+
+:::details[Ampliar]
+Texto **importante**
+:::
+
+:::comparison
+before: 2
+after: 4
+unit: ms
+:::
+`;
+  writeFileSync(company, job.replace('after: 4', 'after: -1'));
+  const invalid = build();
+  assert.notEqual(invalid.status, 0);
+  assert.match(invalid.stderr + invalid.stdout, /sample\.md.*comparison.*after/);
+  writeFileSync(company, job);
+  const today = new Date().toISOString().slice(0, 10);
+  writeFileSync(
+    join(root, 'src/content/es/now/zzz.md'),
+    `---
+title: Actividad reciente
+summary: Resumen reciente
+slug: recent
+publishedAt: '${today}'
+---
+
+## Cambios
+
+Texto reciente
+`,
+  );
+  writeFileSync(
+    join(blog, 'future.md'),
+    extra
+      .replace('slug: extra', 'slug: future')
+      .replace(/^publishedAt:.*$/m, "publishedAt: '2999-01-01'"),
+  );
+  const homeLab = join(root, 'src/content/es/pages/homelab.md');
+  writeFileSync(homeLab, readFileSync(homeLab, 'utf8') + '\n## Ampliación\n\nOtro párrafo.\n');
+  writeFileSync(
+    join(blog, 'post.md'),
+    extra + '\n```js\nconst example = 1\n```\n\n' + job.slice(job.indexOf('## Apartado')),
+  );
   const ok = build();
   assert.equal(ok.status, 0, ok.stderr);
+  const html = (path) => readFileSync(join(root, 'dist', path, 'index.html'), 'utf8');
+  const cv = html('experiencia');
+  assert.match(cv, /Sample<.*?Apartado libre<.*?NTT DATA/s);
+  assert.match(cv, /<h3 id="sql">[^<]+<\/h3>/);
+  assert.match(cv, /<details open>\s*<summary>Ampliar<\/summary>\s*<p>Texto <strong>importante<\/strong>/);
+  assert.match(cv, /width:50%/);
+  assert.doesNotMatch(html('en/experience'), /Apartado libre/);
+  assert.match(html('homelab'), /Ampliación<.*Otro párrafo/s);
+  assert.match(html('ahora'), /Texto reciente/);
+  assert.match(html(''), /Resumen reciente/);
+  assert.match(html('blog/extra'), /<pre/);
+  assert.match(
+    html('blog/extra'),
+    /<h2 id="apartado-libre">Apartado libre<\/h2>.*<details>.*<figure class="comparison">/s,
+  );
+  assert.doesNotMatch(html('blog'), /blog\/(future|hidden)\//);
   const xml = readFileSync(join(root, 'dist/sitemap.xml'), 'utf8');
   assert.ok(
     xml.includes('/proyectos/extra/') && xml.includes('/blog/extra/') && !xml.includes('/hidden/'),

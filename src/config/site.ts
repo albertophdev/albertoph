@@ -50,11 +50,6 @@ export const profile = {
   first: 'Alberto',
   last: 'Pérez Hernández',
   email: 'albertoph2353@gmail.com',
-  company: 'NTT DATA Europe & Latam',
-  started: '2023-03',
-  degree: '2019 — 2023',
-  university: 'Universidade de Santiago de Compostela',
-  sql: [120, 5],
 };
 export const pathFor = (locale: Locale, id: SectionId, slug = '') =>
   '/' +

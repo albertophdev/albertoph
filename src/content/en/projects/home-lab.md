@@ -3,7 +3,7 @@ title: Home lab
 summary: I’m planning my first home lab and how to show the availability of its services.
 slug: home-lab
 publishedAt: '2026-12-24'
-link: homelab
+link: '/en/homelab/'
 action: Check the status
 ---
 

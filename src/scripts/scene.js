@@ -25,7 +25,7 @@ export async function scene(signal, preference) {
     seconds = clocks.get(id) ?? 0;
   function paint(now) {
     if (signal.aborted) return;
-    if (now - last >= 1000 / 30) {
+    if (now - last >= 1000 / 200) {
       if (last) seconds += Math.min(80, now - last) / 1000;
       tilt += (goal - tilt) * 0.1;
       render(seconds, tilt);

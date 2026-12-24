@@ -11,10 +11,19 @@ import {
 
 type Story = CollectionEntry<'stories'>;
 type Page = CollectionEntry<'pages'>['data'];
+const pageFields: Record<SectionId, (keyof Page)[]> = {
+  home: ['label', 'title', 'summary', 'action'],
+  experience: ['action', 'period', 'degree', 'university', 'skills'],
+  now: ['action', 'empty'],
+  projects: ['empty'],
+  blog: ['empty', 'action'],
+  homelab: ['title'],
+};
 export interface Route {
   locale: Locale;
   section: Section;
   global: CollectionEntry<'global'>['data'];
+  page: CollectionEntry<'pages'>;
   pages: Record<SectionId, Page>;
   path: string;
   source: string;
@@ -39,7 +48,13 @@ export async function catalog() {
   for (const locale of locales) {
     const global = required(globals, locale + '/global').data;
     const translations = Object.fromEntries(
-      sections.map(({ id }) => [id, required(pages, locale + '/pages/' + id).data]),
+      sections.map(({ id }) => {
+        const page = required(pages, locale + '/pages/' + id);
+        for (const field of pageFields[id]) {
+          if (!page.data[field]) throw Error('Falta ' + field + ' en ' + page.id + '.md');
+        }
+        return [id, page.data];
+      }),
     ) as Record<SectionId, Page>;
     for (const section of sections) {
       const id = section.id;
@@ -57,6 +72,7 @@ export async function catalog() {
         locale,
         global,
         pages: translations,
+        page: required(pages, locale + '/pages/' + id),
         section,
         entries,
         path: pathFor(locale, id),

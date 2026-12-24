@@ -12,10 +12,12 @@ const id = section.id,
   page = pages[id];
 const latest = id === 'now' ? entries[0] : undefined;
 const Activity = latest ? (await render(latest)).Content : null;
+const { Content } = await render(route.page);
 ---
 
 <section class="interior">
   <h1 data-enter>{page.heading ?? global.navigation[id]}</h1>
+  {id !== 'homelab' && <Content />}
   {latest && Activity && (
     <article data-enter class="activity">
       <time class="meta" datetime={latest.data.publishedAt}>
@@ -23,9 +25,7 @@ const Activity = latest ? (await render(latest)).Content : null;
       </time>
       <h2>{latest.data.title}</h2>
       <Activity />
-      {latest.data.link && (
-        <Action href={pathFor(locale, latest.data.link)}>{latest.data.action}</Action>
-      )}
+      {latest.data.link && <Action href={latest.data.link}>{latest.data.action}</Action>}
     </article>
   )}
   {(id === 'projects' || id === 'blog') &&
@@ -45,7 +45,7 @@ const Activity = latest ? (await render(latest)).Content : null;
   {!entries.length && page.empty && <p data-enter>{page.empty}</p>}
   {id === 'blog' && (
     <div class="links" data-enter>
-      {!entries.length && <Action href={pathFor(locale, 'experience') + '#sql'}>{page.action}</Action>}
+      {!entries.length && <Action href={page.link}>{page.action}</Action>}
       <Action href={route.path + 'rss.xml'} icon="rss">
         {global.feed}
       </Action>
@@ -54,7 +54,7 @@ const Activity = latest ? (await render(latest)).Content : null;
   {id === 'homelab' && (
     <article data-enter>
       <h2>{page.title}</h2>
-      <p>{page.intro}</p>
+      <Content />
     </article>
   )}
 </section>
@@ -71,7 +71,7 @@ const Activity = latest ? (await render(latest)).Content : null;
     letter-spacing: -0.07em;
     margin-bottom: 42px;
   }
-  h2 {
+  .interior :global(h2) {
     font-size: clamp(22px, 2.2vw, 29px);
     letter-spacing: -0.035em;
     margin: 12px 0;

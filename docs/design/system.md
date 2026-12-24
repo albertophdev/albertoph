@@ -97,3 +97,8 @@ Usar controles desactivados solo cuando ayude a entender el siguiente paso. Expl
 - **Selección.** Doble subrayado en la página activa. En un botón con dos estados, mantener el nombre, rellenar el icono y comunicar el resultado con texto. La selección debe seguir siendo visible al retirar el puntero.
 - **Espera y resultado.** Mostrar «Guardando…» durante la operación, evitar envíos duplicados y confirmar el resultado junto al control. Si falla, conservar los datos y ofrecer «Reintentar». Respetar movimiento reducido.
 - **Validación.** Mantener la etiqueta visible. Añadir borde de error y un mensaje concreto con la corrección. Enviar el foco al primer campo inválido.
+
+
+## Contenido editorial
+
+Los [bloques Markdown](../architecture/content.md) heredan la paleta y la tipografía de la sección. El gráfico conserva el orden anterior y posterior, los valores visibles y la escala proporcional común. Es informativo. El desplegable conserva el indicador de apertura, el foco y la apertura con teclado. En el CV, los títulos de apartados se subordinan a la empresa y las barras deben seguir siendo legibles en impresión.

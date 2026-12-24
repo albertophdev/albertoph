@@ -1,5 +1,7 @@
 # Catálogo de requisitos
 
+[MD-01 · Edición en Markdown](markdown.md) amplía WEB-02 y WEB-03.
+
 Esta es la base común para futuras especificaciones. Estado de producto actual en [el índice](../README.md). Cada ID se hereda salvo excepción explícita en la ficha. Los valores exactos viven en [diseño](../design/README.md) y los contratos en [arquitectura](../architecture/README.md).
 
 | ID | Resultado observable | Comprobación mínima |

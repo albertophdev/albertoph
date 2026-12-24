@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import type { Route } from '../config/catalog';
 import { profile, formatDate } from '../config/site';
 import Action from '../components/Action.astro';
@@ -7,11 +7,16 @@ interface Props {
   route: Route;
 }
 const {
-  route: { locale, global },
+  route: { locale, global, page },
 } = Astro.props;
-const job = await getEntry('experience', locale + '/experience/ntt-data');
-if (!job) throw Error('Falta ' + locale + '/experience/ntt-data.yaml');
-const cv = job.data;
+const jobs = (
+  await getCollection('experience', (job) => job.id.startsWith(locale + '/experience/'))
+).sort((a, b) => b.data.startDate.localeCompare(a.data.startDate) || a.id.localeCompare(b.id));
+const companies = await Promise.all(
+  jobs.map(async (job) => ({ ...job.data, Content: (await render(job)).Content })),
+);
+const cv = page.data;
+const { Content: Skills } = await render(page);
 ---
 
 <section class="resume">
@@ -22,54 +27,32 @@ const cv = job.data;
       </p>
       <h1>{global.navigation.experience}</h1>
     </div>
-    <Action print>{cv.print}</Action>
+    <Action print>{global.print}</Action>
   </div>
-  <article class="row" data-enter>
-    <aside>
-      <time datetime={profile.started}>{formatDate(locale, profile.started)}</time> — {cv.present}
-    </aside>
-    <div>
-      <h2>{profile.company}</h2>
-      <p class="role">{cv.role}</p>
-      <p>{cv.history}</p>
-      <section id="sql">
-        <h3>{cv.clinical}</h3>
-        <p>{cv.query}</p>
-        <figure>
-          <figcaption class="meta">{cv.chart}</figcaption>
-          {profile.sql.map((value, i) => (
-            <div class="measure">
-              <span>{i ? cv.after : cv.before}</span>
-              <i aria-hidden="true" style={{ width: (value / profile.sql[0]) * 100 + '%' }}></i>
-              <b>{value} s</b>
-            </div>
-          ))}
-        </figure>
-      </section>
-      <h3>{cv.modernization}</h3>
-      <p>{cv.migration}</p>
-      <details>
-        <summary>{cv.details}</summary>
-        <p>{cv.automation}</p>
-        <p>{cv.team}</p>
-      </details>
-    </div>
-  </article>
+  {companies.map(({ company, position, startDate, endDate, Content }) => (
+    <article class="row" data-enter>
+      <aside>
+        <time datetime={startDate}>{formatDate(locale, startDate)}</time> —{' '}
+        {endDate ? <time datetime={endDate}>{formatDate(locale, endDate)}</time> : global.present}
+      </aside>
+      <div>
+        <h2>{company}</h2>
+        <p class="role">{position}</p>
+        <Content />
+      </div>
+    </article>
+  ))}
   <section class="row" data-reveal>
-    <aside>{profile.degree}</aside>
+    <aside>{cv.period}</aside>
     <div>
       <h2>{cv.degree}</h2>
-      <p>{profile.university}</p>
+      <p>{cv.university}</p>
     </div>
   </section>
   <section class="row" data-reveal>
     <h2>{cv.skills}</h2>
     <div>
-      {cv.groups.map((group) => (
-        <p>
-          <strong>{group.name}</strong> · {group.value}
-        </p>
-      ))}
+      <Skills />
     </div>
   </section>
 </section>
@@ -106,14 +89,14 @@ const cv = job.data;
     text-transform: uppercase;
   }
   h2,
-  h3 {
+  .resume :global(h3) {
     font-size: clamp(22px, 2.2vw, 29px);
     letter-spacing: -0.035em;
   }
-  h3 {
+  .resume :global(h3) {
     margin-top: 38px;
   }
-  .row p {
+  .row :global(p) {
     font-size: 18px;
     margin: 12px 0;
   }
@@ -121,36 +104,11 @@ const cv = job.data;
     font-weight: 600;
     color: var(--accent-dark);
   }
-  strong {
+  .resume :global(strong) {
     color: var(--text);
   }
-  #sql {
+  .resume :global(#sql) {
     scroll-margin: 32px;
-  }
-  figure {
-    margin: 24px 0;
-    padding: 24px 0;
-    border-block: 1px solid var(--line);
-  }
-  .measure {
-    display: grid;
-    grid-template-columns: 72px 1fr 60px;
-    align-items: center;
-    gap: 12px;
-    margin-top: 15px;
-  }
-  .measure b {
-    text-align: right;
-    font:
-      500 15px 'IBM Plex Mono',
-      monospace;
-  }
-  .measure i {
-    height: 9px;
-    background: var(--accent-dark);
-  }
-  .measure:last-child i {
-    background: var(--accent-light);
   }
   @media (max-width: 760px) {
     .intro {
@@ -182,32 +140,32 @@ const cv = job.data;
       padding: 6pt 0;
       border-color: #aaa;
     }
-    .row p,
+    .row :global(p),
     aside,
-    .measure b,
-    details,
-    .measure {
+    .resume :global(.measure b),
+    .resume :global(details),
+    .resume :global(.measure) {
       font-size: 10pt;
       margin: 4pt 0;
       line-height: 1.28;
     }
     h1,
     h2,
-    h3 {
+    .resume :global(h3) {
       font-size: 13pt;
       margin: 6pt 0;
     }
-    figure,
-    details {
+    .resume :global(figure),
+    .resume :global(details) {
       margin: 6pt 0;
       padding: 3pt 0;
       break-inside: avoid;
     }
-    .measure i {
+    .resume :global(.measure i) {
       background: #333 !important;
       print-color-adjust: exact;
     }
-    .measure {
+    .resume :global(.measure) {
       grid-template-columns: 55px 1fr 52px;
     }
     :global(footer.wrap) {
