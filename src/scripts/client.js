@@ -15,11 +15,12 @@ document.addEventListener('astro:before-swap', () => {
   };
   lifetime?.abort();
 });
-document.addEventListener('astro:after-swap', () =>
-  document.documentElement.classList.add('interactive'),
-);
+// Asociar los controles al nuevo DOM antes de mostrar el menú compacto.
+document.addEventListener('astro:after-swap', mount);
 document.addEventListener('astro:page-load', () => {
-  lifetime?.abort();
+  if (!lifetime || lifetime.signal.aborted) mount();
+});
+function mount() {
   lifetime = new AbortController();
   const { signal } = lifetime;
   document.documentElement.classList.add('interactive');
@@ -59,7 +60,14 @@ document.addEventListener('astro:page-load', () => {
     { signal },
   );
   header.querySelector('nav').addEventListener('click', close, { signal });
-  compact.addEventListener('change', close, { signal });
+  // Al entrar en móvil el evento puede llegar después de la primera pulsación.
+  compact.addEventListener(
+    'change',
+    (event) => {
+      if (!event.matches) close();
+    },
+    { signal },
+  );
   for (const control of document.querySelectorAll('a,button,summary')) {
     const icon = control.querySelector('svg[data-icon]');
     if (!icon) continue;
@@ -72,7 +80,7 @@ document.addEventListener('astro:page-load', () => {
   function motion() {
     if (preference.matches || document.hidden) {
       logo.pauseAnimations();
-      document.getAnimations().forEach((animation) => animation.cancel());
+      document.body.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
     } else logo.unpauseAnimations();
   }
   preference.addEventListener('change', motion, { signal });
@@ -144,7 +152,7 @@ document.addEventListener('astro:page-load', () => {
       { signal },
     );
   });
-});
+}
 // El arco usa las posiciones del menú ya maquetado en la página de destino.
 function jump(previous, signal) {
   const source = document.querySelector('#sections [data-id="' + previous.id + '"]');
