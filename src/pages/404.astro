@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { catalog } from '../config/catalog';
+const route = (await catalog()).find((r) => r.path === '/blog/')!;
+---
+
+<BaseLayout route={route} missing>
+  <article class="error">
+    <p class="meta">404</p>
+    <h1>{route.global.notFound}</h1>
+    <p>{route.global.missing}</p>
+    <a href="/">{route.global.home}</a>
+  </article>
+</BaseLayout>
+<style>
+  .error {
+    margin-block: 15vh;
+    max-width: 55%;
+  }
+  .error > * {
+    margin-bottom: 20px;
+  }
+  @media (max-width: 760px) {
+    .error {
+      margin-top: 230px;
+      max-width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import type effects from '../config/effects.json';
+interface Props {
+  href?: string;
+  icon?: keyof typeof effects;
+  print?: boolean;
+}
+const { href, icon, print } = Astro.props;
+---
+
+{href ? (
+  <a class="action" href={href}>
+    <slot />
+    {icon && <Icon name={icon} />}
+  </a>
+) : (
+  <button type="button" class="action" data-print={print}>
+    <slot />
+    {icon && <Icon name={icon} />}
+  </button>
+)}

@@ -1,0 +1,84 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import type { Route } from '../config/catalog';
+import { profile, pathFor } from '../config/site';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+interface Props {
+  route: Route;
+  missing?: boolean;
+}
+const { route, missing = false } = Astro.props;
+const { section, locale, story, global, pages } = route;
+const [background, light, dark] = section.colors;
+const title = missing
+  ? global.notFound
+  : (story?.data.title ??
+    (section.id === 'home' ? profile.first + ' ' + profile.last : global.navigation[section.id]));
+const url = new URL(route.path, Astro.site);
+const other = locale === 'es' ? 'en' : 'es';
+---
+
+<!doctype html>
+<html
+  lang={locale}
+  data-section={section.id}
+  data-theme={section.theme}
+  style={`--surface:${background};--accent-light:${light};--accent-dark:${dark}`}
+  transition:animate="none"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · {global.brand}</title>
+    <meta
+      name="description"
+      content={missing ? global.missing : (story?.data.summary ?? pages[section.id].description)}
+    />
+    <meta name="theme-color" content={background} />
+    {missing ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={url} />
+        <link rel="alternate" hreflang={locale} href={url} />
+        {route.alternate && (
+          <link rel="alternate" hreflang={other} href={new URL(route.alternate, Astro.site)} />
+        )}
+      </>
+    )}
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={global.feed}
+      href={pathFor(locale, 'blog') + 'rss.xml'}
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/sora.woff2" as="font" type="font/woff2" crossorigin />
+    <ClientRouter fallback="swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      {global.skip}
+    </a>
+    <Header route={route} missing={missing} />
+    {section.id !== 'home' && (
+      <div class="space" aria-hidden="true">
+        <canvas id="sky"></canvas>
+        <canvas id="motif"></canvas>
+      </div>
+    )}
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>
+        {profile.first} {profile.last}
+      </span>
+      <a href={'mailto:' + profile.email}>{profile.email}</a>
+    </footer>
+    <script>
+      import '../scripts/client.js';
+    </script>
+  </body>
+</html>

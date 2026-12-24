@@ -1,0 +1,65 @@
+---
+import type { Route } from '../config/catalog';
+import { sections, pathFor } from '../config/site';
+import Icon from './Icon.astro';
+import mark from '../../docs/design/assets/aph.svg?raw';
+interface Props {
+  route: Route;
+  missing?: boolean;
+}
+const { route, missing } = Astro.props;
+const { locale, global, section, alternate } = route;
+const other = locale === 'es' ? 'en' : 'es';
+---
+
+<header class="wrap masthead">
+  <a
+    class="brand"
+    href={pathFor(locale, 'home')}
+    aria-label={global.brand + ' · ' + global.navigation.home}
+  >
+    <span aria-hidden="true" class="signature" set:html={mark} />
+    <span>
+      {global.brand.slice(0, -2)}
+      <span class="suffix">{global.brand.slice(-2)}</span>
+    </span>
+  </a>
+  {alternate && !missing && (
+    <a class="language" lang={other} hreflang={other} aria-label={global.language} href={alternate}>
+      {other.toUpperCase()}
+    </a>
+  )}
+  <button
+    type="button"
+    class="menu"
+    aria-controls="sections"
+    aria-expanded="false"
+    aria-label={global.open}
+    data-open={global.open}
+    data-close={global.close}
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <nav id="sections" aria-label={global.menu}>
+    {sections.map((item) => (
+      <a
+        href={pathFor(locale, item.id)}
+        data-id={item.id}
+        aria-current={
+          !missing && item.id === section.id ? (route.story ? 'location' : 'page') : undefined
+        }
+      >
+        <Icon name={item.icon} />
+        {global.navigation[item.id]}
+        {!missing && item.id === section.id && (
+          <span class="selected">
+            <Icon name="check" />
+          </span>
+        )}
+      </a>
+    ))}
+  </nav>
+  <canvas id="jump" aria-hidden="true"></canvas>
+</header>
