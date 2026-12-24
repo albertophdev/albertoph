@@ -1,0 +1,218 @@
+---
+import { getEntry } from 'astro:content';
+import type { Route } from '../config/catalog';
+import { profile, formatDate } from '../config/site';
+import Action from '../components/Action.astro';
+interface Props {
+  route: Route;
+}
+const {
+  route: { locale, global },
+} = Astro.props;
+const job = await getEntry('experience', locale + '/experience/ntt-data');
+if (!job) throw Error('Falta ' + locale + '/experience/ntt-data.yaml');
+const cv = job.data;
+---
+
+<section class="resume">
+  <div class="intro">
+    <div data-enter>
+      <p class="meta">
+        {profile.first} {profile.last}
+      </p>
+      <h1>{global.navigation.experience}</h1>
+    </div>
+    <Action print>{cv.print}</Action>
+  </div>
+  <article class="row" data-enter>
+    <aside>
+      <time datetime={profile.started}>{formatDate(locale, profile.started)}</time> — {cv.present}
+    </aside>
+    <div>
+      <h2>{profile.company}</h2>
+      <p class="role">{cv.role}</p>
+      <p>{cv.history}</p>
+      <section id="sql">
+        <h3>{cv.clinical}</h3>
+        <p>{cv.query}</p>
+        <figure>
+          <figcaption class="meta">{cv.chart}</figcaption>
+          {profile.sql.map((value, i) => (
+            <div class="measure">
+              <span>{i ? cv.after : cv.before}</span>
+              <i aria-hidden="true" style={{ width: (value / profile.sql[0]) * 100 + '%' }}></i>
+              <b>{value} s</b>
+            </div>
+          ))}
+        </figure>
+      </section>
+      <h3>{cv.modernization}</h3>
+      <p>{cv.migration}</p>
+      <details>
+        <summary>{cv.details}</summary>
+        <p>{cv.automation}</p>
+        <p>{cv.team}</p>
+      </details>
+    </div>
+  </article>
+  <section class="row" data-reveal>
+    <aside>{profile.degree}</aside>
+    <div>
+      <h2>{cv.degree}</h2>
+      <p>{profile.university}</p>
+    </div>
+  </section>
+  <section class="row" data-reveal>
+    <h2>{cv.skills}</h2>
+    <div>
+      {cv.groups.map((group) => (
+        <p>
+          <strong>{group.name}</strong> · {group.value}
+        </p>
+      ))}
+    </div>
+  </section>
+</section>
+<style>
+  .intro,
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 76px 0;
+  }
+  h1 {
+    margin-top: 16px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 26% minmax(0, 65ch);
+    gap: 6%;
+    justify-content: start;
+    align-items: start;
+    border-top: 1px solid var(--line);
+    padding: 40px 0 52px;
+  }
+  aside {
+    font:
+      500 14px/1.5 'IBM Plex Mono',
+      monospace;
+    padding-top: 6px;
+    color: var(--secondary);
+  }
+  aside:first-letter {
+    text-transform: uppercase;
+  }
+  h2,
+  h3 {
+    font-size: clamp(22px, 2.2vw, 29px);
+    letter-spacing: -0.035em;
+  }
+  h3 {
+    margin-top: 38px;
+  }
+  .row p {
+    font-size: 18px;
+    margin: 12px 0;
+  }
+  .role {
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+  strong {
+    color: var(--text);
+  }
+  #sql {
+    scroll-margin: 32px;
+  }
+  figure {
+    margin: 24px 0;
+    padding: 24px 0;
+    border-block: 1px solid var(--line);
+  }
+  .measure {
+    display: grid;
+    grid-template-columns: 72px 1fr 60px;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+  }
+  .measure b {
+    text-align: right;
+    font:
+      500 15px 'IBM Plex Mono',
+      monospace;
+  }
+  .measure i {
+    height: 9px;
+    background: var(--accent-dark);
+  }
+  .measure:last-child i {
+    background: var(--accent-light);
+  }
+  @media (max-width: 760px) {
+    .intro {
+      padding: 42px 0 30px;
+    }
+    .intro .meta {
+      max-width: 65%;
+    }
+  }
+  @media (max-width: 700px) {
+    .row {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding-block: 28px;
+    }
+    .intro {
+      display: grid;
+      justify-items: start;
+    }
+  }
+  @media print {
+    @page {
+      size: A4;
+      margin: 13mm;
+    }
+    .row,
+    .intro {
+      display: block;
+      padding: 6pt 0;
+      border-color: #aaa;
+    }
+    .row p,
+    aside,
+    .measure b,
+    details,
+    .measure {
+      font-size: 10pt;
+      margin: 4pt 0;
+      line-height: 1.28;
+    }
+    h1,
+    h2,
+    h3 {
+      font-size: 13pt;
+      margin: 6pt 0;
+    }
+    figure,
+    details {
+      margin: 6pt 0;
+      padding: 3pt 0;
+      break-inside: avoid;
+    }
+    .measure i {
+      background: #333 !important;
+      print-color-adjust: exact;
+    }
+    .measure {
+      grid-template-columns: 55px 1fr 52px;
+    }
+    :global(footer.wrap) {
+      font-size: 10pt;
+      padding-block: 6pt;
+    }
+  }
+</style>

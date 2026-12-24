@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { catalog, type Route } from '../config/catalog';
+import Experience from '../sections/Experience.astro';
 import Interior from '../sections/Interior.astro';
 import Article from '../sections/Article.astro';
 export async function getStaticPaths() {
   return (await catalog())
-    .filter((r) => !['experience', 'home'].includes(r.section.id))
+    .filter((r) => r.section.id !== 'home')
     .map((route) => ({ params: { path: route.path.slice(1, -1) || undefined }, props: { route } }));
 }
 interface Props {
@@ -15,5 +16,11 @@ const { route } = Astro.props;
 ---
 
 <BaseLayout route={route}>
-  {route.story ? <Article route={route} /> : <Interior route={route} />}
+  {route.section.id === 'experience' ? (
+    <Experience route={route} />
+  ) : route.story ? (
+    <Article route={route} />
+  ) : (
+    <Interior route={route} />
+  )}
 </BaseLayout>
