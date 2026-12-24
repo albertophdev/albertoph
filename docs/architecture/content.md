@@ -81,11 +81,8 @@ Para renderizar Proyectos, resolver primero el idioma. Usar `page.heading ?? glo
 - Al compilar, validar con esquemas en `content.config.ts` las claves obligatorias y la paridad de diccionarios, páginas requeridas, fechas, referencias existentes, IDs únicos por idioma y colección, y URL finales sin colisiones. Identificar archivo y campo en cada error. Excluir borradores de listados, rutas, RSS y mapa del sitio.
 - Propuesta para entradas sin traducción: ofrecer solo versiones publicadas, sin mezclar idiomas ni enlazar páginas inexistentes. Para páginas principales exigir ambas versiones. Si una colección queda vacía, mostrar el estado localizado.
 
-## Rutas por decidir
+## Implementación vigente
 
-| Alternativa | Español | Inglés |
-| --- | --- | --- |
-| Español en raíz, recomendada por brevedad | /experiencia/ | /en/experience/ |
-| Prefijos simétricos | /es/experiencia/ | /en/experience/ |
+El español usa la raíz y el inglés el prefijo `/en/`. El enlace de idioma en cabecera conserva la entidad por ID. Cuando falta traducción, se omite. La configuración de `SITE_URL` define el origen de las URL absolutas.
 
-Centralizar esta elección en el generador de rutas. Conservar los nombres de archivos de código en inglés en ambas opciones. Generar URL canónicas, enlaces alternativos por idioma y selector desde el mismo mapa de páginas publicadas. El dominio y la posición del selector siguen pendientes.
+La estructura inicial de este documento ilustra posibilidades de extensión. Los [esquemas efectivos](../../src/content.config.ts) validan YAML y Markdown. La [configuración compartida](../../src/config/site.ts) contiene los datos invariantes del perfil. El [catálogo](../../src/config/catalog.ts) filtra borradores y fechas futuras, comprueba colisiones y asigna traducciones. Los campos específicos de esta versión están en [el README](../../README.md).

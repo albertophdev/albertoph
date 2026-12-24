@@ -2,7 +2,11 @@
 
 Astro genera la web estática en `dist/`. El proyecto usa HTML estático, TypeScript estricto y CSS nativo. Limitar el JavaScript del navegador a interacciones y animaciones. El contenido, los enlaces y el CV deben poder leerse desde el HTML inicial.
 
-## Estructura prevista
+## Aplicación actual
+
+La ruta `src/pages/[...path].astro` selecciona Home, Experience, Interior o Article. BaseLayout comparte la cabecera, los metadatos y el pie. Los estilos comunes viven en `src/styles/global.css` y los componentes añaden sus estilos locales. `src/scripts/client.js` instala los controles al intercambiar el DOM y libera los anteriores. `scene.js` carga solo el módulo de dibujo necesario. El registro de rutas, perfil y paletas vive en `src/config/site.ts`. El SVG maestro se optimiza durante la compilación en `src/config/brand.ts`.
+
+## Estructura prevista para ampliar la aplicación
 
 ```text
 src/

@@ -2,7 +2,7 @@
 
 La web presenta a Alberto Pérez Hernández, su trayectoria y su actividad actual. Debe permitir llegar al CV desde la primera pantalla y seguir explorando proyectos, artículos y el futuro laboratorio.
 
-**Estado actual** · Planificación y referencias visuales. El repositorio todavía carece de aplicación Astro, comandos de proyecto y despliegue. Los ejemplos describen contratos previstos.
+**Estado actual** · Web Astro implementada. Consultar el [README](../README.md) y la [ficha de verificación](specs/website.md).
 
 ## Cómo usar estos documentos
 
@@ -25,12 +25,12 @@ Leer las dos guías antes de construir. [Diseño](design/README.md) define qué 
 | Acordado | Componentes comunes, Lucide y fuentes locales | Aplicar el mismo lenguaje de interacción en las seis secciones. |
 | Acordado | Código en inglés, comentarios y documentación en español | Mantener los identificadores independientes del texto visible. |
 | Acordado | Español e inglés, diccionario global por idioma y contenido por página | Separar interfaz, textos editoriales y registros repetibles. |
-| Propuesto | Generación estática, TypeScript estricto, CSS nativo, colecciones y datos compartidos por ID | Base para iniciar la implementación. Los nombres y contratos concretos se pueden ajustar al validarlos. |
+| Implementado | Generación estática, TypeScript estricto, CSS nativo, colecciones y datos compartidos por ID | Ver los registros en src/config y los esquemas en src/content.config.ts. |
 
 ## Decisiones que siguen abiertas
 
-- Antes de cerrar el selector, definir dónde aparece y qué ocurre si falta una traducción. La propuesta está en [contenido](architecture/content.md).
-- Antes de publicar, revisar contenido real, vigencia de puestos, cifras y contacto. Las cuatro páginas auxiliares muestran ejemplos de composición.
+- La cabecera ofrece el idioma alternativo cuando existe una traducción publicada. Ver [contenido](architecture/content.md).
+- Antes de publicar, revisar contenido real, vigencia de puestos, cifras y contacto. Blog y Homelab conservan estados sin publicaciones ni telemetría.
 - Antes de activar movimiento continuo en producción, revisar accesibilidad y duración según el [plan de revisión](architecture/review.md).
 
 Las guías temáticas contienen los valores vigentes. Las imágenes documentan la composición. Los prototipos históricos y sus configuraciones de prueba quedan fuera de la aplicación. Registrar aquí los cambios de criterio y retirar las instrucciones obsoletas de la guía afectada.

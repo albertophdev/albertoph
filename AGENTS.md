@@ -24,7 +24,7 @@ Cuando aún falten las piezas compartidas, constrúyelas en este orden dentro de
 ## Reglas del proyecto
 
 1. Lee [el índice y las decisiones pendientes](docs/README.md). Antes de implementar una pantalla consulta tanto [diseño](docs/design/README.md) como [arquitectura](docs/architecture/README.md). Sigue sus enlaces para la tarea concreta.
-2. Respeta el alcance del encargo. En planificación, limita los cambios a los documentos solicitados. El árbol de aplicación descrito es futuro.
+2. Respeta el alcance del encargo. En planificación, limita los cambios a los documentos solicitados. Para cambios de aplicación, parte del árbol existente y consulta el README para ejecutar las verificaciones.
 3. Usa inglés para código, nombres de archivo, identificadores, claves y clases. Escribe comentarios, documentación y README en español. Los textos visibles proceden del idioma activo.
 4. Si cambia un acuerdo, actualiza en la misma tarea la guía responsable, sus implicaciones en la otra guía y el registro del índice. Identifica las propuestas pendientes. Si una captura contradice una decisión escrita, sigue la decisión y señala la diferencia.
 5. Comprueba los criterios aplicables del [plan de revisión](docs/architecture/review.md). Informa de lo verificado y de lo pendiente. Evita publicar información de contacto, credenciales o datos de terceros sin autorización.

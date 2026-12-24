@@ -26,7 +26,7 @@ Esta es la base común para futuras especificaciones. Estado de producto actual 
 | BLOG-01 | Índice vacío honesto o artículos publicados ordenados por fecha descendente | Contenido pendiente |
 | LAB-01 | Estado de planificación sin simular disponibilidad | Contenido pendiente |
 
-Estas filas no sustituyen las fichas detalladas de cada capacidad. Antes de implementarla, crear su ficha desde [la plantilla](template.md), enlazarla aquí y sincronizar las tareas. Una ficha puede estar definida aunque su implementación siga pendiente.
+El [estado de la implementación](website.md) prevalece sobre la planificación inicial. Estas filas no sustituyen las fichas detalladas de cada capacidad. Antes de implementarla, crear su ficha desde [la plantilla](template.md), enlazarla aquí y sincronizar las tareas. Una ficha puede estar definida aunque su implementación siga pendiente.
 
 Ver los [escenarios de las seis secciones y el orden propuesto](sections.md). Cada ficha de ejecución concretará datos, archivos y pruebas para la capacidad que se vaya a construir.
 
