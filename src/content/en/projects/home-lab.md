@@ -4,7 +4,7 @@ summary: I’m planning my first home lab and how to show the availability of it
 slug: home-lab
 publishedAt: '2026-12-24'
 link: '/en/homelab/'
-action: Check the status
+action: View my home lab
 ---
 
 The first step is deciding which services to host and what information to publish. I want to check availability while keeping the details of my home network private.

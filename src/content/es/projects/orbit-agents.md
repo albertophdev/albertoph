@@ -25,11 +25,11 @@ La aplicación organiza el contexto para conversaciones largas. Permite elegir u
 
 ## Herramientas y acceso a archivos
 
-Los agentes pueden recibir permisos de lectura, escritura, preguntas y otras herramientas. Orbit incluye lectura de archivos, búsqueda por nombre y contenido, exploración de carpetas, escritura y aplicación de parches.
+Los agentes pueden recibir permisos para leer y escribir archivos, hacer preguntas y usar otras herramientas. Orbit incluye lectura de archivos, búsqueda por nombre y contenido, exploración de carpetas, escritura y aplicación de parches.
 
-El acceso se define por chat, agente o flujo. Se pueden conceder carpetas para lectura o escritura y añadir exclusiones. Orbit valida las rutas antes de operar, registra la actividad y muestra los resultados en el chat y en la sección de ejecuciones.
+El acceso se define por chat, agente o flujo. Se puede conceder acceso de lectura o escritura a carpetas concretas y añadir exclusiones. Orbit valida las rutas antes de operar, registra la actividad y muestra los resultados en el chat y en la sección de ejecuciones.
 
-También se pueden conectar servidores MCP para dar acceso a herramientas externas. Orbit permite configurarlos, probarlos y aprobarlos, y cada agente puede tener acceso solo a los servidores que se le hayan concedido.
+También se pueden conectar servidores MCP para dar acceso a herramientas externas. Orbit permite configurarlos, probarlos y aprobarlos, y cada agente solo tiene acceso a los servidores que se le hayan autorizado.
 
 ## Flujos y tareas de varios pasos
 
@@ -43,7 +43,7 @@ Las ejecuciones tienen su propia sección para consultar cada paso y su activida
 
 Orbit puede buscar en la web y leer páginas, además de trabajar con archivos del equipo y servidores MCP. Las herramientas disponibles dependen del proveedor y de los permisos configurados para el agente.
 
-La aplicación también incluye automatizaciones con horarios y mensajes guardados. Por ahora se pueden ejecutar manualmente; la activación automática por horario todavía está pendiente.
+La aplicación también incluye automatizaciones con horarios y mensajes guardados. Por ahora, se pueden ejecutar manualmente. La activación automática por horario todavía está pendiente.
 
 ## Construcción progresiva
 
