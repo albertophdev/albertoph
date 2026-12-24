@@ -1,0 +1,102 @@
+---
+import { render } from 'astro:content';
+import type { Route } from '../config/catalog';
+import { pathFor, formatDate } from '../config/site';
+import Action from '../components/Action.astro';
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const { global, locale, section } = route;
+const story = route.story!;
+const { data } = story;
+const { Content } = await render(story);
+---
+
+<article class="article" data-copy={global.copy} data-copied={global.copied} data-failed={global.failed}>
+  <a data-enter class="meta" href={pathFor(locale, section.id)}>
+    ← {global.back} {global.navigation[section.id]}
+  </a>
+  <h1 data-enter>{data.title}</h1>
+  {section.id === 'blog' && (
+    <time class="meta" datetime={data.publishedAt}>
+      {formatDate(locale, data.publishedAt)}
+    </time>
+  )}
+  <div class="body" data-enter>
+    <Content />
+  </div>
+  {data.link && data.action && (
+    <Action href={pathFor(locale, data.link)} icon="arrow-up-right">
+      {data.action}
+    </Action>
+  )}
+</article>
+<style>
+  .article {
+    max-width: min(56%, 65ch);
+    margin: clamp(72px, 12vh, 148px) 0;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin: 22px 0 32px;
+  }
+  .body {
+    margin: 24px 0;
+  }
+  .body :global(p) {
+    margin: 16px 0;
+  }
+  .body :global(:is(h2, h3)) {
+    margin: 36px 0 14px;
+  }
+  .body :global(pre) {
+    overflow: auto;
+    max-width: 100%;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--deep) !important;
+    font:
+      400 15px/1.5 'JetBrains Mono',
+      monospace;
+  }
+  .body :global(pre code) {
+    font: inherit;
+  }
+  .body :global(:not(pre) > code) {
+    font:
+      600 15px/1.5 'IBM Plex Mono',
+      monospace;
+    letter-spacing: -0.05em;
+  }
+  .body :global(blockquote) {
+    font-weight: 500;
+    font-size: 21px;
+    border-left: 4px solid var(--accent-dark);
+    margin: 24px 0;
+    padding-left: 16px;
+  }
+  .body :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow: auto;
+    font:
+      400 16px/1.5 'JetBrains Mono',
+      monospace;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .body :global(:is(th, td)) {
+    padding: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .body :global(button) {
+    margin: 12px 0;
+  }
+  @media (max-width: 760px) {
+    .article {
+      max-width: 100%;
+      margin: 215px 0 64px;
+    }
+  }
+</style>

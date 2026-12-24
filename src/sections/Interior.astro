@@ -1,0 +1,110 @@
+---
+import { render } from 'astro:content';
+import type { Route } from '../config/catalog';
+import { pathFor, formatDate } from '../config/site';
+import Action from '../components/Action.astro';
+interface Props {
+  route: Route;
+}
+const { route } = Astro.props;
+const { section, entries, locale, pages, global } = route;
+const id = section.id,
+  page = pages[id];
+const latest = id === 'now' ? entries[0] : undefined;
+const Activity = latest ? (await render(latest)).Content : null;
+---
+
+<section class="interior">
+  <h1 data-enter>{page.heading ?? global.navigation[id]}</h1>
+  {latest && Activity && (
+    <article data-enter class="activity">
+      <time class="meta" datetime={latest.data.publishedAt}>
+        {formatDate(locale, latest.data.publishedAt)}
+      </time>
+      <h2>{latest.data.title}</h2>
+      <Activity />
+      {latest.data.link && (
+        <Action href={pathFor(locale, latest.data.link)}>{latest.data.action}</Action>
+      )}
+    </article>
+  )}
+  {(id === 'projects' || id === 'blog') &&
+    entries.map(({ data }, i) => (
+      <article data-enter={i < 3 ? true : undefined} data-reveal={i >= 3 ? true : undefined}>
+        {id === 'blog' && (
+          <time class="meta" datetime={data.publishedAt}>
+            {formatDate(locale, data.publishedAt)}
+          </time>
+        )}
+        <h2>
+          <a href={pathFor(locale, id, data.slug)}>{data.title}</a>
+        </h2>
+        <p>{data.summary}</p>
+      </article>
+    ))}
+  {!entries.length && page.empty && <p data-enter>{page.empty}</p>}
+  {id === 'blog' && (
+    <div class="links" data-enter>
+      {!entries.length && <Action href={pathFor(locale, 'experience') + '#sql'}>{page.action}</Action>}
+      <Action href={route.path + 'rss.xml'} icon="rss">
+        {global.feed}
+      </Action>
+    </div>
+  )}
+  {id === 'homelab' && (
+    <article data-enter>
+      <h2>{page.title}</h2>
+      <p>{page.intro}</p>
+    </article>
+  )}
+</section>
+<style>
+  .interior {
+    margin: clamp(72px, 12vh, 148px) 0;
+    width: min(56%, 60ch);
+    min-height: 420px;
+  }
+  h1 {
+    font:
+      700 clamp(44px, 6.6vw, 86px)/1 Sora,
+      sans-serif;
+    letter-spacing: -0.07em;
+    margin-bottom: 42px;
+  }
+  h2 {
+    font-size: clamp(22px, 2.2vw, 29px);
+    letter-spacing: -0.035em;
+    margin: 12px 0;
+  }
+  h2 a {
+    color: inherit;
+  }
+  .interior :global(p) {
+    font-size: 18px;
+    line-height: 1.55;
+    margin-block: 12px;
+  }
+  article + article {
+    margin-top: 38px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 22px;
+  }
+  .activity :global(.action) {
+    margin-top: 14px;
+  }
+  @media (max-width: 760px) {
+    .interior {
+      width: 100%;
+      margin: 28px 0 60px;
+      padding-top: 185px;
+    }
+    h1 {
+      margin-bottom: 28px;
+      font-size: min(12vw, 58px);
+    }
+  }
+</style>
