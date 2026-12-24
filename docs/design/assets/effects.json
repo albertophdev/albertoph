@@ -1,0 +1,102 @@
+{
+  "house": {
+    "effect": "b",
+    "ms": 400
+  },
+  "briefcase-business": {
+    "effect": "b",
+    "ms": 450
+  },
+  "clock": {
+    "effect": "draw",
+    "ms": 650
+  },
+  "folder": {
+    "effect": "b",
+    "ms": 450
+  },
+  "file-text": {
+    "effect": "a",
+    "ms": 550
+  },
+  "server": {
+    "effect": "b",
+    "ms": 600
+  },
+  "download": {
+    "effect": "a",
+    "ms": 400
+  },
+  "mail": {
+    "effect": "b",
+    "ms": 500
+  },
+  "arrow-up-right": {
+    "effect": "a",
+    "ms": 350
+  },
+  "copy": {
+    "effect": "a",
+    "ms": 400
+  },
+  "check": {
+    "effect": "a",
+    "ms": 350
+  },
+  "refresh-cw": {
+    "effect": "a",
+    "ms": 600
+  },
+  "bookmark": {
+    "effect": "a",
+    "ms": 350
+  },
+  "chevron-right": {
+    "effect": "a",
+    "ms": 350
+  },
+  "search": {
+    "effect": "b",
+    "ms": 500
+  },
+  "external-link": {
+    "effect": "a",
+    "ms": 400
+  },
+  "x": {
+    "effect": "b",
+    "ms": 300
+  },
+  "code-xml": {
+    "effect": "a",
+    "ms": 450
+  },
+  "calendar-days": {
+    "effect": "a",
+    "ms": 600
+  },
+  "rss": {
+    "effect": "a",
+    "ms": 550
+  },
+  "activity": {
+    "effect": "a",
+    "ms": 600
+  },
+  "cpu": {
+    "effect": "a",
+    "ms": 500
+  },
+  "database": {
+    "effect": "b",
+    "ms": 450
+  },
+  "monitor": {
+    "effect": "a",
+    "ms": 850
+  },
+  "terminal": {
+    "effect": "a",
+    "ms": 550
+  }
+}
