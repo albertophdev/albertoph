@@ -2,6 +2,8 @@
 
 Web personal de Alberto Pérez Hernández en Astro. Se genera en español e inglés con seis secciones, proyectos, artículos en Markdown, CV imprimible y escenas de Canvas y SVG.
 
+[Pendientes del proyecto](docs/pending.md)
+
 ## Desarrollo local
 
 Usar Node 24.24.0 y npm. Desde la raíz del repositorio ejecutar `npm ci` y `npm run dev`. Para revisar la salida estática ejecutar `npm run build` y después `npm run preview`.
@@ -36,6 +38,6 @@ Texto del artículo.
 
 ## Publicación
 
-Astro genera el sitio estático en `dist/`. Definir `SITE_URL` durante la compilación si el dominio canónico difiere de `https://albertoph.es`. Revisar correo, cargo y cifras antes de publicar. Las fuentes y sus licencias son locales. Los iconos y el SVG maestro se importan en compilación desde `docs/design/assets/`.
+Ejecutar `npm ci` y `npm run build`. Astro genera el sitio estático en `dist/`. Comprobar el resultado con `npm run preview` y publicar el contenido de `dist/` en el alojamiento estático. Definir `SITE_URL` durante la compilación si el dominio canónico difiere de `https://albertoph.es`. Revisar correo, cargo y cifras antes de publicar. Las fuentes y sus licencias son locales. Los iconos y el SVG maestro se importan en compilación desde `docs/design/assets/`.
 
 Consultar [la guía](docs/README.md), [la ficha de entrega](docs/specs/website.md) y [las instrucciones para agentes](AGENTS.md).

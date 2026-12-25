@@ -4,6 +4,8 @@ La web presenta a Alberto Pérez Hernández, su trayectoria y su actividad actua
 
 **Estado actual** · Web Astro implementada. Consultar el [README](../README.md) y la [ficha de verificación](specs/website.md).
 
+[Pendientes del proyecto](pending.md)
+
 ## Cómo usar estos documentos
 
 Leer las dos guías antes de construir. [Diseño](design/README.md) define qué debe percibirse y cómo se interactúa. [Arquitectura](architecture/README.md) define dónde reside cada dato y cómo llega al HTML.
@@ -32,7 +34,7 @@ La [edición en Markdown](architecture/content.md) sustituye los YAML de página
 ## Decisiones que siguen abiertas
 
 - La cabecera ofrece el idioma alternativo cuando existe una traducción publicada. Ver [contenido](architecture/content.md).
-- Antes de publicar, revisar contenido real, vigencia de puestos, cifras y contacto. Blog y Homelab conservan estados sin publicaciones ni telemetría.
+- Antes de publicar, revisar contenido real, vigencia de puestos, cifras y contacto. Homelab sigue en planificación.
 - Antes de activar movimiento continuo en producción, revisar accesibilidad y duración según el [plan de revisión](architecture/review.md).
 
 Las guías temáticas contienen los valores vigentes. Las imágenes documentan la composición. Los prototipos históricos y sus configuraciones de prueba quedan fuera de la aplicación. Registrar aquí los cambios de criterio y retirar las instrucciones obsoletas de la guía afectada.
