@@ -47,7 +47,6 @@ export const collections = {
       notFound: text,
       missing: text,
       contact: text,
-      feed: text,
       copy: text,
       copied: text,
       failed: text,

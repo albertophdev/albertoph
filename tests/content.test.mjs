@@ -135,6 +135,4 @@ Texto reciente
   assert.ok(
     xml.includes('/proyectos/extra/') && xml.includes('/blog/extra/') && !xml.includes('/hidden/'),
   );
-  const feed = readFileSync(join(root, 'dist/blog/rss.xml'), 'utf8');
-  assert.ok(feed.includes('/blog/extra/') && !feed.includes('/hidden/'));
 });

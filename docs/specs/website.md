@@ -6,7 +6,7 @@
 
 El español ocupa la raíz. El inglés usa `/en/`. El idioma alternativo se muestra en cabecera cuando hay traducción. Se ha tomado albertoph.es como valor configurable. El diseño de partida es la maqueta V2. Los recursos de la aplicación proceden de marca y de las guías originales. La implementación de las escenas adapta los dibujos de Inicio e interiores de esa maqueta.
 
-Inicio comparte el registro de actividad con Ahora. Experiencia mantiene una trayectoria agrupada y un gráfico proporcional. Blog ofrece un estado vacío y RSS. Homelab está en planificación. Los datos de perfil y las traducciones se mantienen según el [README](../../README.md).
+Inicio comparte el registro de actividad con Ahora. Experiencia mantiene una trayectoria agrupada y un gráfico proporcional. Blog ofrece un estado vacío. Homelab está en planificación. Los datos de perfil y las traducciones se mantienen según el [README](../../README.md).
 
 ## Evidencia local
 

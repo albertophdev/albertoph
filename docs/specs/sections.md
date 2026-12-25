@@ -35,9 +35,9 @@ Objetivo de PROJECTS-01. Examinar casos y abrir un detalle con contexto, decisi�
 
 ## Blog
 
-Objetivo de BLOG-01. Encontrar y leer publicaciones. Derivar el listado, los detalles y el RSS de los mismos registros publicables. Mantener las rutas de archivos secundarios independientes de las de artículos.
+Objetivo de BLOG-01. Encontrar y leer publicaciones. Derivar el listado y los detalles de los mismos registros publicables. Mantener las rutas de archivos secundarios independientes de las de artículos.
 
-- BLOG-02. Al compilar dos entradas válidas y un borrador, mostrar solo las dos publicadas en orden descendente. Mantener el borrador fuera del RSS y de las rutas.
+- BLOG-02. Al compilar dos entradas válidas y un borrador, mostrar solo las dos publicadas en orden descendente. Mantener el borrador fuera del listado y de las rutas.
 - BLOG-03. Con código ancho o tablas extensas a 320 px, limitar el desplazamiento horizontal al bloque. Si hay acción de copiar, confirmar solo tras éxito y permitir selección manual ante error.
 - BLOG-04. Sin artículos mostrar una explicación localizada. Si un slug invade una ruta reservada, fallar la compilación indicando ambos orígenes.
 

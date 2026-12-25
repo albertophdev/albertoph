@@ -10,7 +10,7 @@ Usar Node 24.24.0 y npm. Desde la raíz del repositorio ejecutar `npm ci` y `npm
 | --- | --- |
 | `npm run check` | Diagnósticos de Astro y TypeScript |
 | `npm test` | Validación de contenido y generación de rutas en copias temporales |
-| `npm run build` | Páginas, mapa del sitio y RSS en `dist/` |
+| `npm run build` | Páginas y mapa del sitio en `dist/` |
 | `npm run test:browser` | Prueba del último build en Chrome instalado. Admite `CHROME_PATH` para otro ejecutable compatible |
 
 ## Editar la web

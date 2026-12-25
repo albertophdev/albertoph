@@ -76,7 +76,6 @@ Cada icono reproduce una vez el movimiento elegido y vuelve al reposo. El foco d
 | --- | --- | --- | ---: |
 | Código | `code-xml` | Corchetes | 450 ms |
 | Fecha | `calendar-days` | Días | 600 ms |
-| RSS | `rss` | Ondas | 550 ms |
 | Actividad | `activity` | Barrido | 600 ms |
 | Procesador | `cpu` | Núcleo | 500 ms |
 | Datos | `database` | Comprimir | 450 ms |

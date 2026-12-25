@@ -8,7 +8,7 @@ Se conservaron los escenarios de la [primera auditoría](trials.md). Cada partic
 
 Se midieron las seis respuestas de Lucide con teclado y puntero (400, 450, 650, 450, 550 y 600 ms), el avance del SVG de tres segundos y el estado de las animaciones al activar y desactivar movimiento reducido. Se contrastaron dos fotogramas y se revisaron las capturas. El menú se probó con Enter, Escape, clic exterior, salida del foco y cambio de ancho. También se inspeccionaron los destinos, el estado activo, el HTML y los diagnósticos del validador.
 
-Los destinos raíz, el salto entre secciones, el dominio y RSS quedaron fuera del ensayo. Los resultados son locales y posteriores a revisión. No equivalen a una validación de producción ni demuestran que un agente vaya a acertar siempre a la primera.
+Los destinos raíz, el salto entre secciones y el dominio quedaron fuera del ensayo. Los resultados son locales y posteriores a revisión. No equivalen a una validación de producción ni demuestran que un agente vaya a acertar siempre a la primera.
 
 ## Intentos y correcciones
 

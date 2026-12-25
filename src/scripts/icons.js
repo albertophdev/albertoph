@@ -69,8 +69,6 @@ export function animateIcon(svg) {
       return [first, second].forEach((p, i) => move(p, [i ? 'translateX(-2px)' : 'translateX(2px)']));
     case 'calendar-days':
       return flash(parts.slice(4));
-    case 'rss':
-      return [first, second].forEach((p, i) => draw(p, i * 0.3));
     case 'activity':
       return draw(first, 0, true);
     case 'cpu':

@@ -4,7 +4,7 @@ Se entregó a cada agente una copia de las guías y los recursos de diseño. Se 
 
 ## Alcance y entorno
 
-El archivo del Blog vacío y el detalle ficticio de un visor orbital se construyeron fuera del repositorio. Se probaron prefijos simétricos solo para el ensayo. Se excluyeron las seis raíces de navegación, la transición entre páginas, el dominio y RSS. Se inspeccionaron los destinos de retorno sin navegar a raíces inexistentes.
+El archivo del Blog vacío y el detalle ficticio de un visor orbital se construyeron fuera del repositorio. Se probaron prefijos simétricos solo para el ensayo. Se excluyeron las seis raíces de navegación, la transición entre páginas y el dominio. Se inspeccionaron los destinos de retorno sin navegar a raíces inexistentes.
 
 Node 24.24.0 oficial en macOS ARM, Astro 7.5.3 y Chrome 158. La firma de la aplicación que incluía el primer ejecutable Node impedía cargar Rolldown. Ambas compilaciones posteriores generaron dos páginas cada una. Las versiones describen el ensayo y no fijan dependencias de producción.
 

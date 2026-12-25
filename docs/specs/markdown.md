@@ -27,4 +27,4 @@ El primer intento de modificar directamente un nodo de título falló. El proces
 | 11 | MOT-02 | Reducir al inicio, en caliente y reanudar | Verificada | Chrome verificó pausa y reanudación del SVG con la preferencia del sistema. |
 | 12 | WEB-03 | Provocar clave ausente y colisión de URL | Verificada | npm test comprobó la clave open ausente, la URL duplicada y un gráfico negativo en copia temporal. |
 | 13 | SYS-01 | Revisar reutilización, tokens y geometría | Verificada | Plantillas compartidas, estilos de gráfico globales y geometría contrastada con las capturas. |
-| Integración | MOT-03 | Probar salto entre destinos visibles e historial | Verificada | Chrome comprobó salto, historial, apertura e impresión. npm test añadió empresa, apartado, actividad y artículo sin tocar plantillas y verificó RSS y sitemap. |
+| Integración | MOT-03 | Probar salto entre destinos visibles e historial | Verificada | Chrome comprobó salto, historial, apertura e impresión. npm test añadió empresa, apartado, actividad y artículo sin tocar plantillas y verificó el mapa del sitio. |

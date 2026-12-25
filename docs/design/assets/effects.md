@@ -51,7 +51,6 @@ export function animateIcon(svg, id, effect, ms, manual = false) {
     case 'x': return second ? [a,b].forEach((el,i)=>via(el,'rotate('+(i?-45:45)+'deg)')) : rotate(svg,90);
     case 'code-xml': return second ? rotate(c,180) : split(a,b,'X',2);
     case 'calendar-days': return second ? flip() : flash(parts.slice(4));
-    case 'rss': return second ? via(svg,'scale(1.15)','20% 80%') : [a,b].forEach((el,i)=>draw(el,i*.3));
     case 'activity': return second ? move(svg,['none','scaleY(.6)','scaleY(1.15)','none']) : draw(a,0,true);
     case 'cpu': return second ? flash(parts.slice(0,12)) : via(parts.at(-1),'scale(1.55)');
     case 'database': return second ? all('scaleY(.75)') : via(c,'translateY(-3px)');

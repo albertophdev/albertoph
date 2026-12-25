@@ -12,13 +12,13 @@
 
 ## Recursos de referencia
 
-El [SVG original](../design/assets/aph.svg), los [efectos](../design/assets/effects.md), los 25 iconos y las fuentes de `docs/design/assets/fonts/` son referencias locales versionables. Conservar licencias y copiar al árbol de producción solo lo necesario. El código de la web debe compilar sin carpetas hermanas. El prototipo histórico es opcional.
+El [SVG original](../design/assets/aph.svg), los [efectos](../design/assets/effects.md), los 24 iconos y las fuentes de `docs/design/assets/fonts/` son referencias locales versionables. Conservar licencias y copiar al árbol de producción solo lo necesario. El código de la web debe compilar sin carpetas hermanas. El prototipo histórico es opcional.
 
 Insertar el SVG de confianza en línea dentro de la firma con `aria-hidden="true"`. Asignar `--aph-claro: var(--accent-light)` y `--aph-oscuro: var(--accent-dark)` para evitar que aparezca el cobre por defecto. Con movimiento reducido detener la animación SMIL del SVG mediante `pauseAnimations()` o generar una versión estática visible. Desactivar solo las animaciones CSS resulta insuficiente.
 
 ## Criterios de aceptación para la futura web
 
-- [ ] Verificar compilación, tipos, esquema de contenido, enlaces, traducciones, 404, metadatos, sitemap y RSS. Probar una entrada sin traducción y un registro inválido.
+- [ ] Verificar compilación, tipos, esquema de contenido, enlaces, traducciones, 404, metadatos y mapa del sitio. Probar una entrada sin traducción y un registro inválido.
 - [ ] Comparar las seis secciones con referencias móviles y amplias. Probar 320, 375, 700, 760, 960 y 1440 px, ambos idiomas, textos largos, zoom y cambio de orientación.
 - [ ] Probar primera carga sin caché, fuentes lentas, escenas desactivadas, salto de menú, historial, pestaña oculta y cambio de preferencia del sistema.
 - [ ] Recorrer con teclado, comprobar Escape y retorno de foco, nombres accesibles, colores forzados y señales en escala de grises. Buscar contraste mínimo de 4,5 a 1 en texto normal y 3 a 1 en indicadores esenciales.

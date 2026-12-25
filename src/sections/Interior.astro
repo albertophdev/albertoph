@@ -43,12 +43,9 @@ const { Content } = await render(route.page);
       </article>
     ))}
   {!entries.length && page.empty && <p data-enter>{page.empty}</p>}
-  {id === 'blog' && (
-    <div class="links" data-enter>
-      {!entries.length && <Action href={page.link}>{page.action}</Action>}
-      <Action href={route.path + 'rss.xml'} icon="rss">
-        {global.feed}
-      </Action>
+  {id === 'blog' && !entries.length && (
+    <div class="empty-action" data-enter>
+      <Action href={page.link}>{page.action}</Action>
     </div>
   )}
   {id === 'homelab' && (
@@ -87,10 +84,7 @@ const { Content } = await render(route.page);
   article + article {
     margin-top: 38px;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
+  .empty-action {
     margin-top: 22px;
   }
   .activity :global(.action) {

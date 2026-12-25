@@ -65,7 +65,7 @@ Primer párrafo.
 Contenido completo del apartado.
 ```
 
-El nombre del archivo vincula traducciones y el slug admite letras minúsculas sin tildes, cifras y guiones. Puede variar por idioma. Si falta traducción, se omite el cambio de idioma para esa entrada. Las fechas futuras según UTC y los borradores quedan fuera de rutas, listados, RSS y mapa del sitio. A igual fecha, gana el nombre de archivo mayor en orden alfabético.
+El nombre del archivo vincula traducciones y el slug admite letras minúsculas sin tildes, cifras y guiones. Puede variar por idioma. Si falta traducción, se omite el cambio de idioma para esa entrada. Las fechas futuras según UTC y los borradores quedan fuera de rutas, listados y mapa del sitio. A igual fecha, gana el nombre de archivo mayor en orden alfabético.
 
 ## Botones de los archivos Markdown
 
